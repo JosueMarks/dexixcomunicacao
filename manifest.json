@@ -1,0 +1,51 @@
+{
+  "name": "DEXIX Comunicação Visual e Digital",
+  "short_name": "DEXIX",
+  "description": "Soluções visuais e digitais completas em São Luís, Maranhão.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#4ade80",
+  "orientation": "portrait",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/020617/4ade80?text=DX&font=montserrat",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://placehold.co/512x512/020617/4ade80?text=DX&font=montserrat",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=390",
+      "sizes": "390x844",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "DEXIX App - Tela Inicial"
+    }
+  ],
+  "categories": ["business", "marketing"],
+  "shortcuts": [
+    {
+      "name": "Solicitar Orçamento",
+      "short_name": "Orçamento",
+      "description": "Fale com um especialista agora",
+      "url": "https://wa.me/559884202633",
+      "icons": [{ "src": "https://placehold.co/96x96/4ade80/020617?text=W", "sizes": "96x96" }]
+    },
+    {
+      "name": "Nossos Serviços",
+      "short_name": "Serviços",
+      "description": "Veja o que oferecemos",
+      "url": "/#servicos",
+      "icons": [{ "src": "https://placehold.co/96x96/4ade80/020617?text=S", "sizes": "96x96" }]
+    }
+  ]
+}

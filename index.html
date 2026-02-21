@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEXIX | Comunicação Visual e Digital</title>
+
+    <!-- ✅ PWA: Configurações essenciais -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4ade80">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DEXIX">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="DEXIX">
+
+    <!-- ✅ SEO e compartilhamento -->
+    <meta name="description" content="Soluções visuais e digitais completas. Marketing Digital, Web Design, Produção Gráfica e Comunicação Visual em São Luís, MA.">
+    <meta property="og:title" content="DEXIX | Comunicação Visual e Digital">
+    <meta property="og:description" content="Sua marca em todos os cantos e de todas as formas.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:type" content="website">
+
+    <!-- ✅ Ícones para iPhone (Apple Touch Icons) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://placehold.co/180x180/020617/4ade80?text=DX&font=montserrat">
+    <link rel="apple-touch-icon" sizes="152x152" href="https://placehold.co/152x152/020617/4ade80?text=DX&font=montserrat">
+    <link rel="apple-touch-icon" sizes="120x120" href="https://placehold.co/120x120/020617/4ade80?text=DX&font=montserrat">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://placehold.co/32x32/020617/4ade80?text=DX">
+
+    <!-- Tailwind CSS CDN para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para iconografia moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Animação de zoom suave para a imagem de fundo do Hero */
+        @keyframes subtleZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-zoom {
+            animation: subtleZoom 20s infinite alternate ease-in-out;
+        }
+
+        /* Barra de identidade visual CMYK no topo */
+        .cmyk-bar div { height: 6px; }
+
+        /* Customização da barra de rolagem */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Efeito de vidro na navegação */
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Gradiente de texto personalizado */
+        .text-gradient {
+            background: linear-gradient(to right, #4ade80, #34d399, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animação de degradê com movimento de ondas */
+        @keyframes wave-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-wave {
+            background: linear-gradient(-45deg, #22c55e, #16a34a, #9333ea, #7e22ce);
+            background-size: 400% 400%;
+            animation: wave-gradient 6s ease infinite;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-wave:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.4);
+        }
+
+        /* Ajustes para targets de toque em dispositivos móveis */
+        @media (max-width: 640px) {
+            .touch-target {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 overflow-x-hidden">
+
+    <!-- Barra CMYK de Identidade -->
+    <div class="fixed top-0 left-0 w-full flex z-[70] cmyk-bar">
+        <div class="w-1/4 bg-[#00aeef]" title="Ciano"></div>
+        <div class="w-1/4 bg-[#ec008c]" title="Magenta"></div>
+        <div class="w-1/4 bg-[#fff200]" title="Amarelo"></div>
+        <div class="w-1/4 bg-black" title="Preto"></div>
+    </div>
+
+    <!-- Navegação Superior -->
+    <nav class="fixed top-[6px] left-0 w-full z-50 px-6 py-4 md:py-6 glass-nav border-b border-white/10 transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <!-- Logotipo Principal -->
+                <img src="1001678337.png" alt="Logótipo DEXIX" class="h-10 md:h-12 w-auto object-contain" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="text-2xl font-black text-white hidden">DEXIX</span>
+            </div>
+            
+            <div class="hidden lg:flex gap-10 text-white/90 font-bold text-[10px] uppercase tracking-[0.25em]">
+                <a href="#servicos" class="hover:text-green-400 transition-colors">Serviços</a>
+                <a href="#sobre" class="hover:text-green-400 transition-colors">Sobre</a>
+                <a href="#contacto" class="hover:text-green-400 transition-colors">Contacto</a>
+            </div>
+
+            <!-- Botão com o degradê animado -->
+            <a href="https://wa.me/559884202633" target="_blank" class="btn-wave px-6 py-2.5 md:py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.15em] shadow-xl flex items-center gap-2 active:scale-95">
+                Falar com Especialista
+            </a>
+        </div>
+    </nav>
+
+    <!-- Secção Hero -->
+    <header class="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-slate-950 pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=2000" 
+                 alt="[Escritório Moderno de Design]" class="w-full h-full object-cover opacity-30 hero-zoom">
+            <div class="absolute inset-0 bg-gradient-to-tr from-slate-950 via-slate-950/80 to-purple-900/20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+            <div class="max-w-4xl">
+                <!-- Etiqueta de Comunicação -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full mb-8">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-[10px] md:text-xs font-bold text-white uppercase tracking-widest">comunicação</span>
+                </div>
+                <!-- Título principal -->
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[0.95] mb-8 uppercase tracking-tighter">
+                    IMPULSIONAMOS NEGÓCIOS ATRAVÉS DA <span class="text-gradient">COMUNICAÇÃO VISUAL 360°.</span>
+                </h1>
+                <p class="text-lg md:text-2xl text-slate-300 mb-10 leading-relaxed font-light max-w-2xl tracking-wide">
+                    Sua marca em todos os cantos e de todas as formas.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5">
+                    <a href="https://wa.me/559884202633" target="_blank" class="btn-wave px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl flex items-center justify-center gap-4 group active:scale-95">
+                        Solicitar Orçamento <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="https://www.instagram.com/dexixcomunicacao" target="_blank" class="px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] text-white border border-white/20 hover:bg-white/5 transition-all text-center">
+                        Portfólio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção de Serviços -->
+    <section id="servicos" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-6xl font-black text-slate-950 uppercase tracking-tighter mb-6 leading-none">A NOSSA <br><span class="text-green-500 italic">EXPERTISE</span></h2>
+                    <p class="text-slate-600 text-lg md:text-xl font-medium">Ecossistema completo para elevar a sua marca ao próximo nível.</p>
+                </div>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card Marketing -->
+                <div class="group relative h-[500px] rounded-[3rem] overflow-hidden shadow-2xl transition-all duration-700 hover:-translate-y-4">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="[Marketing Digital]" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                    <div class="relative z-10 h-full p-10 flex flex-col justify-end text-white">
+                        <div class="mb-6 p-4 bg-white/10 backdrop-blur-md rounded-2xl w-fit border border-white/20 group-hover:bg-green-500 transition-all">
+                            <i data-lucide="bar-chart-3" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase mb-3 leading-tight">Marketing Digital</h3>
+                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Gestão de tráfego, SEO e estratégias de conversão.</p>
+                    </div>
+                </div>
+
+                <!-- Card Visual -->
+                <div class="group relative h-[500px] rounded-[3rem] overflow-hidden shadow-2xl transition-all duration-700 hover:-translate-y-4">
+                    <img src="https://images.unsplash.com/photo-1611244419377-b0a760c19719?auto=format&fit=crop&q=80&w=800" alt="[Comunicação Visual]" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                    <div class="relative z-10 h-full p-10 flex flex-col justify-end text-white">
+                        <div class="mb-6 p-4 bg-white/10 backdrop-blur-md rounded-2xl w-fit border border-white/20 group-hover:bg-green-500 transition-all">
+                            <i data-lucide="layout" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase mb-3 leading-tight">Comunicação Visual</h3>
+                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Fachadas em ACM, frotas e sinalização interna.</p>
+                    </div>
+                </div>
+
+                <!-- Card Gráfica -->
+                <div class="group relative h-[500px] rounded-[3rem] overflow-hidden shadow-2xl transition-all duration-700 hover:-translate-y-4">
+                    <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&q=80&w=800" alt="[Produção Gráfica]" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                    <div class="relative z-10 h-full p-10 flex flex-col justify-end text-white">
+                        <div class="mb-6 p-4 bg-white/10 backdrop-blur-md rounded-2xl w-fit border border-white/20 group-hover:bg-green-500 transition-all">
+                            <i data-lucide="printer" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase mb-3 leading-tight">Produção Gráfica</h3>
+                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Impressão UV e grandes formatos com alta definição.</p>
+                    </div>
+                </div>
+
+                <!-- Card Web -->
+                <div class="group relative h-[500px] rounded-[3rem] overflow-hidden shadow-2xl transition-all duration-700 hover:-translate-y-4">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800" alt="[Desenvolvimento Web]" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                    <div class="relative z-10 h-full p-10 flex flex-col justify-end text-white">
+                        <div class="mb-6 p-4 bg-white/10 backdrop-blur-md rounded-2xl w-fit border border-white/20 group-hover:bg-green-500 transition-all">
+                            <i data-lucide="globe" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-black uppercase mb-3 leading-tight">Web Design</h3>
+                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Desenvolvimento de Landing Pages e E-commerce.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200" alt="[Equipa de Especialistas]" class="rounded-[3rem] shadow-3xl grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute -bottom-8 -right-8 bg-green-500 p-8 rounded-[2rem] shadow-xl text-slate-950 hidden md:block">
+                        <span class="text-5xl font-black block">10+</span>
+                        <span class="text-[10px] font-bold uppercase tracking-widest">Anos no Maranhão</span>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-slate-950 uppercase tracking-tighter mb-8 leading-tight">A NOSSA MISSÃO É <span class="text-green-500 italic">IMPACTAR</span></h2>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-8 font-medium">
+                        A DEXIX nasceu da necessidade de unir o físico e o digital num só lugar. Somos especialistas em transformar ideias em estruturas reais e campanhas que convertem.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <i data-lucide="zap" class="text-green-500 mb-3"></i>
+                            <h4 class="font-bold uppercase text-xs">Agilidade</h4>
+                        </div>
+                        <div class="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                            <i data-lucide="shield-check" class="text-green-500 mb-3"></i>
+                            <h4 class="font-bold uppercase text-xs">Qualidade</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contacto -->
+    <section id="contacto" class="py-24 bg-slate-950 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-5xl md:text-7xl font-black mb-8 uppercase tracking-tighter italic leading-tight">
+                        VAMOS CRIAR <br> <span class="text-green-400">ALGO GRANDE?</span>
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="mail" class="text-green-500"></i>
+                            <span class="font-bold"><a href="mailto:dexixcomunicacao@gmail.com" class="text-white hover:text-green-400 transition-colors">dexixcomunicacao@gmail.com</a></span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="map-pin" class="text-green-500"></i>
+                            <span class="font-bold">São Luís, Maranhão - Brasil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-10 rounded-[3.5rem] text-slate-900 shadow-3xl">
+                    <form id="contact-form" class="space-y-4" action="https://formspree.io/f/xlgwpgzq" method="POST">
+                        <input type="hidden" name="_subject" value="Novo contato pelo site DEXIX">
+                        <input type="hidden" name="_next" value="?enviado=1">
+                        <input id="form-nome" type="text" name="nome" placeholder="Nome completo" required class="w-full bg-slate-50 p-4 rounded-xl outline-none focus:ring-2 focus:ring-green-500 font-medium">
+                        <input id="form-email" type="email" name="email" placeholder="E-mail" required class="w-full bg-slate-50 p-4 rounded-xl outline-none focus:ring-2 focus:ring-green-500 font-medium">
+                        <input id="form-telefone" type="tel" name="telefone" placeholder="Telefone / WhatsApp" class="w-full bg-slate-50 p-4 rounded-xl outline-none focus:ring-2 focus:ring-green-500 font-medium">
+                        <textarea id="form-mensagem" name="mensagem" placeholder="Mensagem" required class="w-full bg-slate-50 p-4 rounded-xl h-24 outline-none focus:ring-2 focus:ring-green-500 font-medium"></textarea>
+                        <button type="submit" id="btn-enviar" class="btn-wave w-full font-black py-4 rounded-xl uppercase tracking-[0.3em] text-[10px] shadow-xl">
+                            Enviar Agora
+                        </button>
+                        <div id="btn-loading" style="display:none" class="w-full bg-slate-100 text-slate-400 font-black py-4 rounded-xl uppercase tracking-[0.3em] text-[10px] text-center">
+                            ⏳ Enviando...
+                        </div>
+                        <div id="form-success" style="display:none" class="w-full bg-green-50 border border-green-200 text-green-700 font-bold text-[11px] py-4 rounded-xl text-center uppercase tracking-widest">
+                            ✅ Mensagem enviada! Entraremos em contacto em breve.
+                        </div>
+                        <div id="form-error" style="display:none" class="w-full bg-red-50 border border-red-200 text-red-600 font-bold text-[11px] py-4 rounded-xl text-center uppercase tracking-widest">
+                            ❌ Erro ao enviar. Tente novamente.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div>
+                    <img src="1001678385.png" alt="Logótipo Rodapé" class="h-12 mx-auto md:mx-0 mb-4" onerror="this.style.display='none';">
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em]">Soluções Visuais e Digitais Completas</p>
+                </div>
+                
+                <div class="flex gap-3">
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/dexixcomunicacao" target="_blank" class="p-3 bg-slate-50 rounded-xl hover:bg-slate-950 hover:text-white transition-all touch-target" title="Instagram">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/share/1FWKGzHDfu/" target="_blank" class="p-3 bg-slate-50 rounded-xl hover:bg-slate-950 hover:text-white transition-all touch-target" title="Facebook">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/559884202633" target="_blank" class="p-3 bg-slate-50 rounded-xl hover:bg-slate-950 hover:text-white transition-all touch-target" title="WhatsApp">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.633 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@dexixcomunicacao?_r=1&_t=ZS-945VbdoUKNZ" target="_blank" class="p-3 bg-slate-50 rounded-xl hover:bg-slate-950 hover:text-white transition-all touch-target" title="TikTok">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-slate-50 text-center">
+                <p class="text-[9px] font-bold text-slate-300 uppercase tracking-widest">© 2024 DEXIX COMUNICAÇÃO • São Luís, MA • MADE BY DEXIX</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão de WhatsApp Flutuante -->
+    <a href="https://wa.me/559884202633" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all z-[100] touch-target">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.633 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- ✅ Banner de Instalação do App -->
+    <div id="install-banner" style="display:none; position:fixed; bottom:24px; left:16px; right:16px; z-index:9999;
+        background:linear-gradient(-45deg,#22c55e,#16a34a,#9333ea,#7e22ce); background-size:400% 400%;
+        animation:wave-gradient 6s ease infinite; border-radius:20px; padding:16px 20px;
+        align-items:center; gap:12px; box-shadow:0 20px 60px rgba(0,0,0,.5);">
+        <div style="flex:1">
+            <p style="color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:2px;">
+                📲 Instalar App DEXIX
+            </p>
+            <p style="color:rgba(255,255,255,.75); font-size:11px;">Adicione à tela inicial — funciona offline!</p>
+        </div>
+        <button onclick="installApp()" style="background:#fff; color:#16a34a; border:none; border-radius:12px;
+            padding:10px 18px; font-weight:900; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer;">
+            Instalar
+        </button>
+        <button onclick="document.getElementById('install-banner').style.display='none'"
+            style="background:rgba(255,255,255,.2); color:#fff; border:none; border-radius:12px;
+            padding:10px 14px; font-weight:900; font-size:14px; cursor:pointer;">✕</button>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ✅ PWA: Registrar Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('✅ DEXIX SW registrado:', reg.scope))
+                    .catch(err => console.warn('SW não registrado:', err));
+            });
+        }
+
+        // ✅ PWA: Botão "Instalar App" automático
+        let installPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            installPrompt = e;
+            document.getElementById('install-banner').style.display = 'flex';
+        });
+
+        function installApp() {
+            if (!installPrompt) return;
+            installPrompt.prompt();
+            installPrompt.userChoice.then(choice => {
+                if (choice.outcome === 'accepted') {
+                    document.getElementById('install-banner').style.display = 'none';
+                }
+                installPrompt = null;
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('install-banner').style.display = 'none';
+        });
+
+        // ✅ Formspree — detecta retorno após envio e mostra mensagem de sucesso
+        if (window.location.search.includes('enviado=1')) {
+            const s = document.getElementById('form-success');
+            if (s) s.style.display = 'block';
+            // Limpa o parâmetro da URL sem recarregar
+            history.replaceState(null, '', window.location.pathname);
+        }
+
+        // Iniciar ícones da biblioteca Lucide
+        lucide.createIcons();
+
+        // Alteração dinâmica do menu durante a rolagem
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-3', 'bg-slate-950/95', 'shadow-2xl');
+                nav.classList.remove('py-4', 'md:py-6', 'glass-nav');
+            } else {
+                nav.classList.remove('py-3', 'bg-slate-950/95', 'shadow-2xl');
+                nav.classList.add('py-4', 'md:py-6', 'glass-nav');
+            }
+        });
+
+        // Suavização da rolagem para âncoras internas
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target)
